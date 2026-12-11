@@ -98,7 +98,7 @@ nav ul a:hover,nav ul a:focus-visible{color:var(--ink)}
       <div class="bwrap"><canvas id="board"></canvas></div>
       <div class="stream" id="stream"></div>
       <div class="scenes" id="scenes"></div>
-      <div class="bcap"><span id="note" style="flex:1">A small transformer learns chess by predicting the next move, one token per move.</span><a id="plink" href="#projects" style="color:var(--acc);text-decoration:none;white-space:nowrap">chessLM ↓</a></div>
+      <div class="bcap"><span id="note" style="flex:1">A 9.4M-parameter transformer learns chess from moves alone, one token per move.</span><a id="plink" href="#projects" style="color:var(--acc);text-decoration:none;white-space:nowrap">chessLM ↓</a></div>
     </figure>
   </div>
 </header>
@@ -263,7 +263,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <script>
 {
 const P=[
- {k:'attn',t:'chessLM: a decoder-only LLM from scratch',d:'A small Llama-style transformer in PyTorch that learns chess only by predicting the next move, with no board, rules or engine.',b:['Pre-norm, RMSNorm, SwiGLU and RoPE, with interchangeable attention: MHA, GQA and MLA, plus KV caching.','Move-level tokenizer (one UCI move per token) and pretraining on Lichess games.','Next: training sweeps, µP and scaling-law experiments.'],g:['PyTorch','pretraining','MHA · GQA · MLA','KV cache'],u:'https://github.com/louaibenaissa/chessLM',l:'chessLM ↗'},
+ {k:'attn',t:'chessLM: a 9.4M-parameter chess LM, pretrained from scratch',d:'Learns chess from move sequences alone, with no board, rules or engine. The training recipe comes from controlled experiments, not from a paper.',b:['Llama-style decoder (RoPE, SwiGLU, RMSNorm) with MHA, GQA and MLA attention implemented, and games packed into 160-token rows with a causal mask per game.','106 sweep runs: learning rate, batch size, ablations, depth vs width, IsoFLOP scaling laws and a fitted L(N, D).','Final loss predicted before training (1.81, 90% interval 1.75–1.85); the run reached 1.761 in 33 minutes on one GPU.','46.2% top-1 move accuracy on held-out games, and the top move is legal 98.7% of the time.'],g:['PyTorch','pretraining','scaling laws','MHA · GQA · MLA'],u:'https://github.com/louaibenaissa/chessLM',l:'chessLM ↗'},
  {k:'wave',t:'Codec language-model TTS',d:'VALL-E style text-to-speech built on the Mimi neural audio codec.',b:['A temporal transformer runs over text and audio frames.','A depth transformer predicts the 8 RVQ codebooks per frame.'],g:['TTS','Mimi','RVQ','depth transformer'],u:'https://github.com/louaibenaissa/mimi-codec-tts',l:'mimi-codec-tts ↗'},
  {k:'lora',t:'LLM fine-tuning and alignment',d:'Parameter-efficient fine-tuning and preference / RL post-training.',b:['PEFT: LoRA and QLoRA, with 4-bit (NF4, double quantization) and 8-bit quantization.','RLHF (reward model + PPO), DPO, GRPO and RL with verifiable rewards.','CamemBERT and DistilBERT fine-tuned for document classification.'],g:['LoRA','QLoRA','DPO','GRPO','RLVR']},
  {k:'ts',t:'TST: Transformer for multivariate time series',d:'From-scratch re-implementation of Zerveas et al. (KDD 2021), with masked pre-training for unsupervised representation learning.',b:['Model, input masking, loss and training matched to the official code.','Reproduced the paper\'s regression results: 59.53 RMSE supervised on BeijingPM2.5 (paper: 60.36).','Experiments on validation-based model selection, cosine LR decay and regularization: 59.5 after fine-tuning, without looking at the test set.'],g:['PyTorch','masked pre-training','representation learning','MVA project'],u:'https://github.com/louaibenaissa/TST',l:'TST ↗'},
@@ -287,7 +287,7 @@ const put=(x,ch,px,py,col)=>{x.fillStyle=col;x.fillText(ch,px,py)};
 const START=['rnbqkbnr','pppppppp','........','........','........','........','PPPPPPPP','RNBQKBNR'];
 const MV='e2e4 e7e5 g1f3 b8c6 f1b5 a7a6 b5a4 g8f6 b1c3 f8e7 d2d3 b7b5 a4b3 d7d6'.split(' ');
 const sq=m=>[m.charCodeAt(0)-97,8-Number(m[1])];
-const chess={k:'chess',n:'chessLM',p:'chessLM',note:'A small transformer learns chess by predicting the next move, one token per move.',d:MV.length*.55+1.5,
+const chess={k:'chess',n:'chessLM',p:'chessLM',note:'A 9.4M-parameter transformer learns chess from moves alone, one token per move.',d:MV.length*.55+1.5,
  draw(x,W,t){const ply=Math.min(MV.length,Math.floor(t/0.55)+1),pos=START.map(r=>r.split(''));let last=null;
   for(let i=0;i<ply;i++){const m=MV[i],[fx,fy]=sq(m.slice(0,2)),[tx,ty]=sq(m.slice(2));pos[ty][tx]=pos[fy][fx];pos[fy][fx]='.';last=[fx,fy,tx,ty]}
   const c=W/8,f=Math.max(6,c/6);
